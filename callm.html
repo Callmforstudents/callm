@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call'm - Start</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .callm-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            gap: 40px;
+        }
+
+        .callm-logo-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .home-link {
+            color: #fff;
+            text-decoration: underline;
+            font-size: 1rem;
+            padding: 5px 10px;
+            transition: opacity 0.3s ease;
+        }
+
+        .home-link:hover {
+            opacity: 0.8;
+        }
+
+        .callm-content-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: -10px;
+        }
+
+        .callm-image-container {
+            flex-shrink: 0;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .callm-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .callm-heading {
+            font-size: 31.25px;
+            color: #000;
+            font-weight: 600;
+            text-align: center;
+            margin: 0;
+            padding: 0 20px;
+        }
+
+        .callm-description {
+            flex: 1;
+            min-width: 300px;
+            font-size: 14px;
+            color: #fff;
+            text-align: left;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .callm-title {
+            font-size: 27.5px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 20px 0;
+            text-align: left;
+        }
+
+        .callm-steps-intro {
+            font-size: 16px;
+            color: #000;
+            font-weight: normal;
+            text-align: left;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+
+        .callm-infographic-link {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .callm-infographic-link:hover {
+            opacity: 0.8;
+        }
+
+        .callm-step {
+            font-size: 14px;
+            color: #fff;
+            margin: 12px 0;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .callm-steps-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .callm-step-column {
+            display: flex;
+            flex-direction: column;
+            background: transparent;
+            padding: 20px;
+            border-right: 1px solid #fff;
+        }
+
+        .callm-step-column:last-child {
+            border-right: none;
+        }
+
+        .callm-step-column strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .callm-step-column p {
+            font-size: 14px;
+            color: #fff;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .callm-steps-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .callm-step-column:nth-child(3n) {
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .callm-steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .callm-step-column {
+                border-right: none;
+                border-bottom: 1px solid #fff;
+            }
+            
+            .callm-step-column:last-child {
+                border-bottom: none;
+            }
+        }
+
+        .callm-buttons-container {
+            display: flex;
+            flex-direction: row;
+            gap: 0;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            width: 100%;
+            padding: 0 20px;
+            margin: 20px 0;
+        }
+
+        .callm-button-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            padding: 0 60px;
+        }
+
+        .callm-button-wrapper:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #fff;
+        }
+
+        .callm-button-label {
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Modal Styles */
+        .callm-modal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+
+        .callm-modal-content {
+            position: relative;
+            background: #e85106;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .callm-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            line-height: 1;
+        }
+
+        .callm-modal-close:hover {
+            color: #000;
+        }
+
+        .callm-qr-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .callm-qr-code {
+            width: 300px;
+            height: 300px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .callm-infographic-modal-content {
+            max-width: 90%;
+            width: auto;
+            padding: 30px;
+        }
+
+        .callm-infographic-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .callm-infographic-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .callm-open-button {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid #fff;
+        }
+
+        .callm-open-button:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .callm-style-button {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 187.5px;
+        }
+
+        .callm-style-button:hover {
+            transform: translateY(-5px);
+        }
+
+        .callm-button-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 1024px) {
+            .callm-heading {
+                font-size: 27.5px;
+            }
+            
+            .callm-title {
+                font-size: 25px;
+            }
+            
+            .callm-button-wrapper {
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .callm-page {
+                padding: 15px;
+                gap: 30px;
+            }
+            
+            .callm-content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .callm-image-container {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .callm-description {
+                min-width: auto;
+                max-width: 100%;
+            }
+            
+            .callm-heading {
+                font-size: 25px;
+            }
+            
+            .callm-title {
+                font-size: 22.5px;
+            }
+            
+            .callm-step {
+                font-size: 13px;
+            }
+
+            .callm-buttons-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .callm-button-wrapper {
+                padding: 0;
+                width: 100%;
+            }
+            
+            .callm-button-wrapper:not(:last-child)::after {
+                display: none;
+            }
+            
+            .callm-button-wrapper:not(:last-child) {
+                border-bottom: 1px solid #fff;
+                padding-bottom: 20px;
+            }
+
+            .callm-style-button {
+                width: 100%;
+                max-width: 375px;
+            }
+            
+            .callm-modal-content {
+                padding: 30px 20px;
+            }
+            
+            .callm-qr-code {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .callm-infographic-modal-content {
+                max-width: 95%;
+                padding: 20px;
+            }
+            
+            .callm-infographic-image {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .callm-page {
+                padding: 10px;
+                gap: 20px;
+            }
+            
+            .callm-heading {
+                font-size: 22.5px;
+                padding: 0 10px;
+            }
+            
+            .callm-title {
+                font-size: 20px;
+            }
+            
+            .callm-step {
+                font-size: 12px;
+            }
+            
+            .callm-style-button {
+                max-width: 100%;
+            }
+            
+            .callm-modal-content {
+                padding: 20px 15px;
+            }
+            
+            .callm-qr-code {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .callm-open-button {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+            
+            .callm-infographic-modal-content {
+                max-width: 98%;
+                padding: 15px;
+            }
+            
+            .callm-infographic-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="home-link">terug naar homepage</a>
+    <div class="callm-page">
+        <div class="callm-logo-container" style="position: relative; width: 100%; max-width: 1200px;">
+        </div>
+        <div class="callm-logo-container">
+            <svg id="Laag_1" data-name="Laag 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104.37 226.04" class="logo">
+              <defs>
+                <style>
+                  .cls-1 {
+                    fill: #80abd8;
+                  }
+
+                  .cls-2 {
+                    stroke: #fff;
+                    stroke-width: 4.93px;
+                  }
+
+                  .cls-2, .cls-3 {
+                    fill: none;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                  }
+
+                  .cls-4 {
+                    fill: #e3e0d5;
+                  }
+
+                  .cls-5 {
+                    fill: #fff;
+                  }
+
+                  .cls-6 {
+                    fill: #ec482d;
+                  }
+
+                  .cls-3 {
+                    stroke: #202f50;
+                    stroke-width: 2.07px;
+                  }
+
+                  .cls-7 {
+                    isolation: isolate;
+                  }
+
+                  .cls-8 {
+                    fill: #291716;
+                  }
+
+                  .cls-9 {
+                    fill: #1c2e50;
+                  }
+                </style>
+              </defs>
+              <g id="Group_6" data-name="Group 6">
+                <g id="Group_1" data-name="Group 1">
+                  <g id="CALL" class="cls-7">
+                    <g class="cls-7">
+                      <g class="cls-7">
+                        <path class="cls-5" d="M62.22,126.3c18.75,0,38.22-3.35,52.2-6.09l4.3,20.19c-16.6,3.82-37.63,6.69-57.33,6.69-44.67,0-61.39-14.81-61.39-42.16s16.72-42.05,61.39-42.05c19.71,0,40.73,2.87,57.33,6.69l-4.3,20.19c-13.98-2.75-33.45-6.09-52.2-6.09-30.7,0-37.98,6.69-37.98,21.26s7.29,21.38,37.98,21.38h0Z"/>
+                        <path class="cls-5" d="M219.4,129.76h-60.2l-9.91,15.77h-29.14l53.15-81.46h32.25l53.03,81.46h-29.38s-9.8-15.77-9.8-15.77ZM208.77,112.92l-19.47-31.3-19.59,31.3h39.06Z"/>
+                        <path class="cls-5" d="M368.81,124.74v20.78h-105.11v-81.46h24.25v60.68h80.87,0Z"/>
+                        <path class="cls-5" d="M482.75,124.74v20.78h-105.11v-81.46h24.25v60.68h80.87,0Z"/>
+                      </g>
+                    </g>
+                  </g>
+                  <g id="_M" data-name=" M" class="cls-7">
+                    <g class="cls-7">
+                      <g class="cls-7">
+                        <path class="cls-8" d="M537.29,86.33c2.07.37,3.9.49,5.49.49,4.27,0,5.24-.73,5.24-3.78v-2.07h-10.49v-24.38h23.89v27.06c0,9.39-5.61,15-17.55,15-2.8,0-5.73-.24-8.29-.85l1.71-11.46h0Z"/>
+                        <path class="cls-8" d="M573.74,148.01v-83.14h30.11l49.74,62.78,49.62-62.78h29.63v83.15h-24.75v-53.76l-42.31,53.76h-24.99l-42.31-53.76v53.76h-24.75.01Z"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g id="Group_28" data-name="Group 28">
+                <g id="Group_27" data-name="Group 27">
+                  <path id="Path_9" data-name="Path 9" class="cls-6" d="M1085.44,126.64l-1.29,2.74-3.08,4.68c-51.5,15.87-105.95,47.44-157.26,61.18-8.16,2.19-11.12,2.77-18.57-3.44-41.14-34.31-80.69-89.99-121.86-126.15-2.76-2.42-2.22-6.25-2.54-10.15l-.71-3.37c.21-.08.41-.14.62-.22,43.17-16.84,98.35-38.5,141.89-49.09,11.25-2.73,20.14-3.14,30.75,4.59,38.67,28.16,85.1,77.05,123.02,111.22,2.96,2.66,6.02,5.3,9.01,8"/>
+                  <path id="Path_10" data-name="Path 10" class="cls-4" d="M780.76,51.91c-.21.08-.41.14-.62.22l.71,3.37c.32,3.9-.23,7.73,2.54,10.15,41.17,36.16,80.73,91.84,121.86,126.15,7.45,6.21,10.41,5.63,18.57,3.44,51.31-13.75,105.76-45.32,157.26-61.19l3.09-4.68,1.29-2.74c5.48,4.93,21.35,12.94,17.22,25.63-.09.27-.13.57-.23.82l-4.82-1.64-158.42,63.16c-10.98,1.07-20.97-1.12-30.75-8.2-41.6-48.4-95.08-89.99-135.21-139.44-2.64-3.25-6.17-6.26-4.93-10.83,3.5-3.01,8.15-2.6,11.84-4.01.21-.08.41-.14.62-.22"/>
+                  <path id="Path_11" data-name="Path 11" class="cls-1" d="M768.29,56.15c-1.24,4.57,2.29,7.57,4.93,10.83,40.13,49.45,93.61,91.03,135.21,139.44,9.79,7.08,19.77,9.27,30.75,8.2l158.42-63.16,4.82,1.64c.1-.25.14-.55.23-.82-.09.27-.13.57-.23.82-1.29,3.28-3.95,6.16-6.27,7.87-52.1,16.3-105.91,47.65-157.84,62.17-12.82,3.59-28.48,2.45-40.04-7.22-44.71-37.35-88.1-99.89-132.89-139.44-4.89-7.69-2.96-15.31,2.9-20.34"/>
+                  <path id="Path_12" data-name="Path 12" class="cls-3" d="M780.85,55.51c.32,3.9-.23,7.73,2.54,10.15,41.16,36.16,80.72,91.84,121.86,126.15,7.45,6.21,10.41,5.63,18.57,3.44,51.31-13.75,105.75-45.32,157.26-61.19l3.08-4.68"/>
+                  <path id="Path_13" data-name="Path 13" class="cls-3" d="M1076.42,118.64c-37.92-34.17-84.36-83.06-123.02-111.22-10.61-7.73-19.51-7.33-30.75-4.59-43.54,10.58-98.72,32.24-141.89,49.08-.21.08-.41.14-.62.22-3.69,1.41-8.34,1-11.84,4.01-5.86,5.04-7.79,12.65-2.9,20.34,44.79,39.55,88.17,102.08,132.88,139.44,11.57,9.66,27.22,10.8,40.04,7.22,51.93-14.52,105.74-45.87,157.84-62.17,2.32-1.72,4.98-4.59,6.27-7.87.1-.25.14-.55.23-.82,4.13-12.7-11.74-20.7-17.22-25.63-3-2.69-6.05-5.33-9.01-8h0Z"/>
+                  <path id="Path_14" data-name="Path 14" class="cls-2" d="M853.79,94.03c7.74-17.3,23.35-14.23,35.77-12.83"/>
+                  <path id="Path_15" data-name="Path 15" class="cls-2" d="M1008.01,97.45c-2.54,24.69-21.21,34.01-36.03,39.41-24.53,8.94-50.8,6.68-75.4-.74"/>
+                  <path id="Path_16" data-name="Path 16" class="cls-2" d="M931.7,64.67c5.77-16.87,22.83-14.73,33.86-12.76"/>
+                  <path id="Path_17" data-name="Path 17" class="cls-9" d="M1022.38,174.55l-20.28,7.76c-2.6.9-3.64-4.46-1.06-5.54,1.02-.39,22.4-8.57,22.56-8.63,2.89,0,3.79,3.76.96,5.41-.54.31-1.56.74-2.18,1"/>
+                </g>
+              </g>
+            </svg>
+        </div>
+        <h1 class="callm-heading">Probeer Call'm en oefen een gesprek met je opdrachtgever!</h1>
+        <div class="callm-buttons-container">
+            <div class="callm-button-wrapper">
+                <button class="callm-style-button" onclick="openZakelijkModal()">
+                    <img src="images/3buttons/creatief_0000_zakelijk.jpg" alt="Zakelijk" class="callm-button-image">
+                </button>
+                <p class="callm-button-label">de zakelijke opdrachtgever<br>Kevin van Space2GO</p>
+            </div>
+            <div class="callm-button-wrapper">
+                <button class="callm-style-button" onclick="openVriendelijkModal()">
+                    <img src="images/3buttons/creatief_0001_vriendelijk.jpg" alt="Vriendelijk" class="callm-button-image">
+                </button>
+                <p class="callm-button-label">de vriendelijke opdrachtgever<br>Bea van 3D Topics</p>
+            </div>
+            <div class="callm-button-wrapper">
+                <button class="callm-style-button" onclick="openCreatiefModal()">
+                    <img src="images/3buttons/creatief_0002_creatief.jpg" alt="Creatief" class="callm-button-image">
+                </button>
+                <p class="callm-button-label">de supercreatieve opdrachtgever<br>Sam van RV design</p>
+            </div>
+        </div>
+        <div class="callm-content-wrapper">
+            <div class="callm-description">
+                <h2 class="callm-title">Hoe start je de Call'm sparringpartner?</h2>
+                <p class="callm-steps-intro">Deze stappen volg je als wil sparren met de chatbot. Je kunt ook klikken op <a href="#" onclick="openInfographicModal(event)" class="callm-infographic-link">deze link</a> als je een infographic wil zien van de stappen.</p>
+                <div class="callm-steps-container">
+                    <div class="callm-step-column">
+                        <strong>Stap 1:</strong>
+                        <p>Zorg dat je de app chatgpt op je telefoon is geïnstalleerd.</p>
+                    </div>
+                    <div class="callm-step-column">
+                        <strong>Stap 2:</strong>
+                        <p>Scan de QRcode met je telefoon</p>
+                    </div>
+                    <div class="callm-step-column">
+                        <strong>Stap 3:</strong>
+                        <p>Upload je briefing naar de chatbot</p>
+                    </div>
+                    <div class="callm-step-column">
+                        <strong>Stap 4:</strong>
+                        <p>start de speechmode met Chat en je kunt met je opdrachtgever sparren over je briefing.</p>
+                    </div>
+                    <div class="callm-step-column">
+                        <strong>Stap 5:</strong>
+                        <p>Als je klaar bent kan je de tekst nalezen in je geschiedenis van Chat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Zakelijke Opdrachtgever Modal -->
+    <div id="zakelijkModal" class="callm-modal" onclick="closeZakelijkModal(event)">
+        <div class="callm-modal-content" onclick="event.stopPropagation()">
+            <span class="callm-modal-close" onclick="closeZakelijkModal(event)">&times;</span>
+            <h3 style="color: #fff; margin-bottom: 20px; text-align: center;">Zakelijke Opdrachtgever</h3>
+            <div class="callm-qr-container">
+                <img src="images/qr/zakelijk.jpg" alt="QR Code" class="callm-qr-code">
+            </div>
+            <a href="https://chatgpt.com/g/g-6939588d0034819184e1143d920f1479-call-m-kevin-van-space2go" target="_blank" class="callm-open-button">Open de zakelijke opdrachtgever<br>Kevin van Space2GO</a>
+        </div>
+    </div>
+    
+    <!-- Vriendelijke Opdrachtgever Modal -->
+    <div id="vriendelijkModal" class="callm-modal" onclick="closeVriendelijkModal(event)">
+        <div class="callm-modal-content" onclick="event.stopPropagation()">
+            <span class="callm-modal-close" onclick="closeVriendelijkModal(event)">&times;</span>
+            <h3 style="color: #fff; margin-bottom: 20px; text-align: center;">Vriendelijke Opdrachtgever</h3>
+            <div class="callm-qr-container">
+                <img src="images/qr/vriendelijk.jpg" alt="QR Code" class="callm-qr-code">
+            </div>
+            <a href="https://chatgpt.com/g/g-68e66b0ac6c481918558316105be3225-call-m-sam-van-rv-design" target="_blank" class="callm-open-button">Open de vriendelijke opdrachtgever<br>Bea van 3D Topics</a>
+        </div>
+    </div>
+    
+    <!-- Creatieve Opdrachtgever Modal -->
+    <div id="creatiefModal" class="callm-modal" onclick="closeCreatiefModal(event)">
+        <div class="callm-modal-content" onclick="event.stopPropagation()">
+            <span class="callm-modal-close" onclick="closeCreatiefModal(event)">&times;</span>
+            <h3 style="color: #fff; margin-bottom: 20px; text-align: center;">Creatieve Opdrachtgever</h3>
+            <div class="callm-qr-container">
+                <img src="images/qr/creatief.jpg" alt="QR Code" class="callm-qr-code">
+            </div>
+            <a href="https://chatgpt.com/g/g-693957b068c08191bfba189422a267c7-call-m-bea-van-3d-topics" target="_blank" class="callm-open-button">Open de supercreatieve opdrachtgever<br>Sam van RV design</a>
+        </div>
+    </div>
+    
+    <!-- Infographic Modal -->
+    <div id="infographicModal" class="callm-modal" onclick="closeInfographicModal(event)">
+        <div class="callm-modal-content callm-infographic-modal-content" onclick="event.stopPropagation()">
+            <span class="callm-modal-close" onclick="closeInfographicModal(event)">&times;</span>
+            <h3 style="color: #fff; margin-bottom: 20px; text-align: center;">Hoe start je de Call'm sparringpartner?</h3>
+            <div class="callm-infographic-container">
+                <img src="images/infographic-instructie.png" alt="Infographic instructie" class="callm-infographic-image">
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function openZakelijkModal() {
+            const modal = document.getElementById('zakelijkModal');
+            modal.style.display = 'flex';
+        }
+        
+        function closeZakelijkModal(event) {
+            const modal = document.getElementById('zakelijkModal');
+            modal.style.display = 'none';
+        }
+        
+        function openVriendelijkModal() {
+            const modal = document.getElementById('vriendelijkModal');
+            modal.style.display = 'flex';
+        }
+        
+        function closeVriendelijkModal(event) {
+            const modal = document.getElementById('vriendelijkModal');
+            modal.style.display = 'none';
+        }
+        
+        function openCreatiefModal() {
+            const modal = document.getElementById('creatiefModal');
+            modal.style.display = 'flex';
+        }
+        
+        function closeCreatiefModal(event) {
+            const modal = document.getElementById('creatiefModal');
+            modal.style.display = 'none';
+        }
+        
+        function openInfographicModal(event) {
+            event.preventDefault();
+            const modal = document.getElementById('infographicModal');
+            modal.style.display = 'flex';
+        }
+        
+        function closeInfographicModal(event) {
+            const modal = document.getElementById('infographicModal');
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+

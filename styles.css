@@ -1,0 +1,1453 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #e85106;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    padding-top: 50px;
+    color: #333;
+}
+
+.logo-container {
+    margin-top: -45px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    flex-shrink: 0;
+    gap: 20px;
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+.tablet-logo {
+    width: 200px;
+    height: auto;
+    display: block;
+}
+
+body:not(:has(.quiz-container)):not(:has(.admin-container)) .logo-container {
+    justify-content: center;
+    margin-top: 20px;
+}
+
+body:has(.quiz-container) .logo-container,
+body:has(.admin-container) .logo-container {
+    margin-top: 15px !important;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.homepage-heading {
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    margin: -20px 0 30px 0;
+    font-size: 1.5rem;
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 20px;
+}
+
+.home-button {
+    background: white;
+    color: #2d3748;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.home-button:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+    transform: translateX(-2px);
+}
+
+.home-link {
+    color: #fff;
+    text-decoration: underline;
+    font-size: 1rem;
+    padding: 10px 15px;
+    transition: opacity 0.3s ease;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+    background: rgba(232, 81, 6, 0.95);
+    backdrop-filter: blur(5px);
+    display: block;
+    width: auto;
+}
+
+.home-link:hover {
+    opacity: 0.8;
+}
+
+.what-is-callm-button {
+    background: #e85106;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 200px;
+    white-space: nowrap;
+}
+
+.what-is-callm-button:hover {
+    background: #d14705;
+    border-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.intro-text {
+    max-width: 620px;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.start-button-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 20px;
+    flex-wrap: wrap;
+}
+
+.start-button-container:not(:has(.what-is-callm-button)) {
+    border-top: 1px solid #fff;
+    padding-top: 20px;
+    margin-top: 0;
+    flex-wrap: nowrap;
+}
+
+.start-button-container:has(.what-is-callm-button) {
+    flex-direction: row;
+    max-width: 1000px;
+    margin-bottom: 30px;
+    margin-top: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid #fff;
+    padding-top: 20px;
+}
+
+.start-button {
+    background: white;
+    color: #2d3748;
+    width: 250px;
+    height: 250px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    padding: 15px;
+    flex-shrink: 0;
+}
+
+.start-button-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+}
+
+.tablet-logo-button {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+.start-button-text {
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.white-frame {
+    width: 250px;
+    height: 250px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    position: relative;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.white-frame:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.qr-code {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    min-height: 50px;
+}
+
+.callm-start-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #e85106;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.callm-start-button:hover {
+    background: #d14705;
+    transform: translate(-50%, -50%) translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.white-frame:empty::after {
+    content: "QR Code afbeelding";
+    color: #999;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.intro-text p {
+    color: white;
+    font-size: 16.8px;
+    line-height: 1.6;
+    margin: 0;
+    text-align: left;
+}
+
+.logo {
+    width: 700px;
+    height: auto;
+    display: block;
+}
+
+.container {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 100%;
+    padding: 20px;
+    animation: fadeIn 0.5s ease-in;
+    display: flex;
+    flex-direction: column;
+}
+
+.quiz-container {
+    max-height: none;
+    overflow-y: visible;
+    overflow-x: visible;
+}
+
+/* Transparante achtergronden voor Duolingo pagina's */
+.container:not(.admin-container) {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Tekstkleuren aanpassen voor Duolingo pagina's */
+.container:not(.admin-container) h1,
+.container:not(.admin-container) .quiz-header h1,
+.container:not(.admin-container) .subtitle,
+.container:not(.admin-container) .level-button,
+.container:not(.admin-container) .button-text,
+.container:not(.admin-container) .question-text,
+.container:not(.admin-container) .answer-button,
+.container:not(.admin-container) .back-button,
+.container:not(.admin-container) .question-counter,
+.container:not(.admin-container) .btn-secondary,
+.container:not(.admin-container) .question-progress-item {
+    color: #fff;
+}
+
+.quiz-container,
+.admin-container {
+    max-height: calc(100vh - 200px);
+    min-height: 600px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    text-align: center;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: #2d3748;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+}
+
+.level-button {
+    background: transparent;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #2d3748;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-shrink: 0;
+}
+
+.level-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.level-button:hover::before {
+    left: 100%;
+}
+
+.level-button:hover {
+    border-color: #667eea;
+    background: transparent;
+    transform: translateX(8px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+}
+
+.level-button:active {
+    transform: translateX(4px);
+}
+
+.button-number {
+    background: #000;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.level-button:hover .button-number {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.button-text {
+    flex: 1;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    body {
+        padding-top: 50px;
+    }
+    
+    .logo {
+        width: 600px;
+    }
+    
+    .logo-container {
+        margin-top: -30px;
+        margin-bottom: 30px;
+    }
+    
+    .homepage-heading {
+        font-size: 1.3rem;
+        margin: -15px 0 25px 0;
+    }
+    
+    .start-button-container {
+        gap: 15px;
+    }
+    
+    .start-button,
+    .white-frame {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .home-link {
+        font-size: 0.95rem;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        padding: 30px 20px;
+    }
+    
+    .logo {
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .logo-container {
+        margin-top: 10px;
+        margin-bottom: 25px;
+        gap: 15px;
+    }
+    
+    .homepage-heading {
+        font-size: 1.1rem;
+        margin: -10px 0 20px 0;
+        padding: 0 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .level-button {
+        padding: 20px;
+        font-size: 0.95rem;
+    }
+    
+    .button-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .start-button-container:has(.what-is-callm-button) {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .start-button-container:not(:has(.what-is-callm-button)) {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .start-button {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        min-height: 200px;
+    }
+    
+    .white-frame {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        min-height: 200px;
+    }
+    
+    .what-is-callm-button {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .intro-text {
+        padding: 0 15px;
+    }
+    
+    .intro-text p {
+        font-size: 15px;
+    }
+    
+    .tablet-logo-button {
+        width: 150px;
+    }
+}
+
+/* Video Modal Styles */
+.video-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.video-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    background: #000;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.video-modal-content video,
+.video-modal-content iframe {
+    width: 100%;
+    height: 500px;
+    max-width: 100%;
+    display: block;
+    min-height: 400px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .video-modal-content iframe {
+        height: 300px;
+        min-height: 300px;
+    }
+}
+
+.video-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1001;
+    line-height: 1;
+}
+
+.video-modal-close:hover {
+    color: #e85106;
+}
+
+/* Audio Modal Styles */
+.audio-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.audio-modal-content {
+    position: relative;
+    max-width: 90%;
+    background: #000;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+}
+
+.audio-modal-content audio {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 0 auto;
+}
+
+.audio-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1001;
+    line-height: 1;
+}
+
+.audio-modal-close:hover {
+    color: #e85106;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-top: 45px;
+    }
+    
+    .home-link {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+    }
+    
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .logo {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .logo-container {
+        margin-top: 5px;
+        margin-bottom: 20px;
+        gap: 10px;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .level-button {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 15px;
+    }
+    
+    .button-text {
+        text-align: center;
+    }
+    
+    .start-button,
+    .white-frame {
+        width: 100%;
+        max-width: 280px;
+        min-height: 180px;
+    }
+    
+    .tablet-logo-button {
+        width: 120px;
+    }
+    
+    .start-button-text {
+        font-size: 0.9rem;
+    }
+    
+    .intro-text p {
+        font-size: 14px;
+    }
+    
+    .what-is-callm-button {
+        font-size: 0.85rem;
+        padding: 8px 14px;
+    }
+}
+
+/* Quiz Styles */
+.quiz-container {
+    max-width: 900px;
+}
+
+.quiz-header {
+    text-align: left;
+    margin-bottom: 30px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.back-button {
+    background: transparent;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #4a5568;
+    transition: all 0.3s ease;
+    margin-bottom: 0;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.back-button:hover {
+    background: transparent;
+    border-color: #cbd5e0;
+    transform: translateX(-4px);
+}
+
+.quiz-header h1 {
+    font-size: 2rem;
+    margin: 0;
+    text-align: left;
+    flex: 1;
+    min-width: 200px;
+}
+
+.quiz-info {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.level-badge {
+    background: #000;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.question-counter {
+    background: transparent;
+    color: #4a5568;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    min-height: 70px;
+    background: transparent;
+    border-radius: 12px;
+    overflow-y: visible;
+    overflow-x: visible;
+    margin-bottom: 30px;
+    position: relative;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    border: none;
+}
+
+.progress-fill {
+    height: 8px;
+    background: transparent;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    width: 0%;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+}
+
+.question-progress-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 5px 0;
+}
+
+.question-progress-item {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    border: 3px solid #e2e8f0;
+    background: transparent;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.question-progress-item.current {
+    background: #000;
+    color: white;
+    border-color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.question-progress-item.pending {
+    background: transparent;
+    color: #a0aec0;
+    border-color: #e2e8f0;
+}
+
+.container:not(.admin-container) .question-progress-item.pending {
+    color: #fff;
+}
+
+.question-progress-item.correct {
+    background: #09c904;
+    color: #000;
+    border-color: #09c904;
+}
+
+.question-progress-item.incorrect {
+    background: #f80909;
+    color: #fff;
+    border-color: #f80909;
+}
+
+.question-container {
+    margin-bottom: 30px;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    color: #2d3748;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.answer-button {
+    background: transparent;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 13px 24px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.answer-button:hover:not(.disabled) {
+    border-color: #667eea;
+    background: transparent;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.answer-button.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.answer-button.correct {
+    background: #09c904;
+    border-color: #09c904;
+    color: #000;
+}
+
+.answer-button.incorrect {
+    background: #f80909;
+    border-color: #f80909;
+    color: #fff;
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.feedback-correct {
+    background: #52ab03;
+    color: #fff;
+    border: 2px solid #52ab03;
+}
+
+.feedback-incorrect {
+    background: #f80909;
+    color: #fff;
+    border: 2px solid #f80909;
+}
+
+.confetti-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 1;
+}
+
+.confetti-image {
+    max-width: 400px;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    display: block;
+}
+
+.next-button {
+    margin-top: 0;
+    margin-left: auto;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: #000;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background: transparent;
+    border-color: #cbd5e0;
+}
+
+.quiz-results {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.results-content h2 {
+    font-size: 2rem;
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.score-feedback {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.pluim-message {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+.pluim-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.pluim-text {
+    font-size: 1.3rem;
+    color: #92400e;
+    font-weight: 600;
+    margin: 0;
+}
+
+.score-display {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+}
+
+.score-number {
+    color: #000;
+}
+
+.score-total {
+    color: #000;
+    font-size: 2.5rem;
+}
+
+.score-percentage {
+    font-size: 1.5rem;
+    color: #000;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+.results-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Admin Styles */
+.admin-container {
+    max-width: 1000px;
+}
+
+.upload-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.upload-box {
+    border: 3px dashed #cbd5e0;
+    border-radius: 12px;
+    padding: 60px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+}
+
+.upload-box:hover,
+.upload-box.drag-over {
+    border-color: #667eea;
+    background: #edf2f7;
+}
+
+.upload-label {
+    cursor: pointer;
+    display: block;
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.upload-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.upload-text strong {
+    font-size: 1.1rem;
+    color: #2d3748;
+}
+
+.upload-text span {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.file-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #edf2f7;
+    border-radius: 8px;
+}
+
+.file-info p {
+    margin: 5px 0;
+    color: #2d3748;
+}
+
+.preview-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.preview-section h3 {
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.preview-level {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+}
+
+.preview-level h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.preview-level ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.preview-level li {
+    padding: 8px 0;
+    color: #4a5568;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.preview-level li:last-child {
+    border-bottom: none;
+}
+
+.preview-level li em {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.status-message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.status-message.status-success {
+    background: #c6f6d5;
+    color: #22543d;
+    border: 2px solid #9ae6b4;
+}
+
+.status-message.status-error {
+    background: #fed7d7;
+    color: #742a2a;
+    border: 2px solid #fc8181;
+}
+
+.instructions-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.instructions-section h3 {
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.instructions-content {
+    color: #4a5568;
+}
+
+.instructions-content ul {
+    margin: 15px 0;
+    padding-left: 25px;
+}
+
+.instructions-content li {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.instructions-content strong {
+    color: #2d3748;
+}
+
+/* Quiz Responsive */
+@media (max-width: 1024px) {
+    .quiz-container {
+        max-width: 100%;
+    }
+    
+    .question-progress-item {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .quiz-container {
+        padding: 20px 15px;
+    }
+    
+    .quiz-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .quiz-header h1 {
+        font-size: 1.75rem;
+        width: 100%;
+    }
+    
+    .quiz-info {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .back-button {
+        width: 100%;
+    }
+    
+    .question-text {
+        font-size: 1.25rem;
+    }
+    
+    .answer-button {
+        font-size: 0.95rem;
+        padding: 12px 20px;
+    }
+    
+    .question-progress-item {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .question-progress-container {
+        gap: 8px;
+    }
+    
+    .score-display {
+        font-size: 3rem;
+    }
+    
+    .score-total {
+        font-size: 2rem;
+    }
+    
+    .score-percentage {
+        font-size: 1.3rem;
+    }
+    
+    .results-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+    }
+    
+    .preview-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons button {
+        width: 100%;
+    }
+    
+    .upload-section,
+    .instructions-section {
+        padding: 20px;
+    }
+    
+    .upload-box {
+        padding: 40px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .quiz-container {
+        padding: 15px 10px;
+    }
+    
+    .quiz-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .question-text {
+        font-size: 1.1rem;
+    }
+    
+    .answer-button {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+    
+    .question-progress-item {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+    
+    .question-progress-container {
+        gap: 6px;
+    }
+    
+    .score-display {
+        font-size: 2.5rem;
+    }
+    
+    .score-total {
+        font-size: 1.75rem;
+    }
+    
+    .score-percentage {
+        font-size: 1.1rem;
+    }
+    
+    .level-badge,
+    .question-counter {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+    
+    .back-button {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+    }
+    
+    .upload-section,
+    .instructions-section {
+        padding: 15px;
+    }
+    
+    .upload-box {
+        padding: 30px 10px;
+    }
+    
+    .upload-icon {
+        font-size: 2rem;
+    }
+}
+
