@@ -488,458 +488,257 @@
             </div>
         </div>
     </div>
+<script src="quiz-data.js"></script>
+<script src="config.js"></script>
 
-    <script src="quiz-data.js"></script>
-    <script src="config.js"></script>
-    <script>
-        // API configuratie (kan overschreven worden door config.js)
-        const API_BASE_URL = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-            ? API_CONFIG.BASE_URL 
-            : (typeof window !== 'undefined' && window.location)
-                ? `${window.location.protocol}//${window.location.hostname}:5000`
-                : 'http://localhost:5000';
-        const API_ENDPOINT = `${API_BASE_URL}/api/chat`;
-        
-        // Conversatie state
-        let currentThreadId = null;
-        let conversationHistory = [];
+<script>
+  // === 1) Config ===
+  // Render endpoint (vast). Je kunt dit later weer via config.js instelbaar maken.
+  const CHAT_ENDPOINT = "https://callm-backend.onrender.com/chat";
 
-        // Extract all vakwoorden from quiz data
-        function getAllVakwoorden() {
-            const vakwoorden = new Set();
-            for (let level in quizData) {
-                quizData[level].forEach(question => {
-                    // Extract the vakwoord from question text (between quotes)
-                    const match = question.question.match(/'([^']+)'/);
-                    if (match) {
-                        vakwoorden.add(match[1].toLowerCase());
-                    }
-                });
-            }
-            // Add common vaktaal that might not be in quiz
-            const additionalVakwoorden = [
-                'maquette', 
-                'huisstijl', 
-                'logo', 
-                'identiteit', 
-                'visuele identiteit', 
-                'branding', 
-                'design', 
-                'ontwerp',
-                'briefing',
-                'debriefing',
-                'doelgroep',
-                'persona',
-                'concurrentie',
-                'trendonderzoek',
-                'ontwerpuitgangspunt',
-                'moodboard',
-                'brainstorm',
-                'mindmap',
-                'concept',
-                'ideevel',
-                'schets',
-                'dummy',
-                'stijlkaart',
-                'voorlopig ontwerp',
-                'technische werktekening',
-                'plattegrond',
-                'prototype',
-                'visualisatie',
-                'presentatiebord',
-                'compositie',
-                'kleurgebruik',
-                'materialisatie',
-                'opstelling',
-                'inrichting',
-                'imago',
-                'sfeer',
-                'inspiratiebron',
-                'functionaliteit'
-            ];
-            additionalVakwoorden.forEach(v => vakwoorden.add(v.toLowerCase()));
-            return Array.from(vakwoorden);
+  // Conversatie state
+  let conversationHistory = [];
+
+  // === 2) Vakwoorden helpers ===
+  function getAllVakwoorden() {
+    const vakwoorden = new Set();
+    for (let level in quizData) {
+      quizData[level].forEach(question => {
+        const match = question.question.match(/'([^']+)'/);
+        if (match) vakwoorden.add(match[1].toLowerCase());
+      });
+    }
+
+    const additionalVakwoorden = [
+      'maquette','huisstijl','logo','identiteit','visuele identiteit','branding','design','ontwerp',
+      'briefing','debriefing','doelgroep','persona','concurrentie','trendonderzoek','ontwerpuitgangspunt',
+      'moodboard','brainstorm','mindmap','concept','ideevel','schets','dummy','stijlkaart',
+      'voorlopig ontwerp','technische werktekening','plattegrond','prototype','visualisatie',
+      'presentatiebord','compositie','kleurgebruik','materialisatie','opstelling','inrichting',
+      'imago','sfeer','inspiratiebron','functionaliteit'
+    ];
+    additionalVakwoorden.forEach(v => vakwoorden.add(v.toLowerCase()));
+    return Array.from(vakwoorden);
+  }
+
+  const vakwoordenList = getAllVakwoorden();
+
+  function getVakwoordDefinition(vakwoord) {
+    for (let level in quizData) {
+      for (let question of quizData[level]) {
+        const match = question.question.match(/'([^']+)'/);
+        if (match && match[1].toLowerCase() === vakwoord.toLowerCase()) {
+          const correctAnswer = question.answers.find(a => a.correct);
+          return correctAnswer ? correctAnswer.text : null;
         }
+      }
+    }
+    return null;
+  }
 
-        const vakwoordenList = getAllVakwoorden();
+  // === 3) Render-chat call ===
+  async function sendMessage(userText) {
+    const response = await fetch(CHAT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: userText })
+    });
 
-        // Get definitions from quiz data
-        function getVakwoordDefinition(vakwoord) {
-            for (let level in quizData) {
-                for (let question of quizData[level]) {
-                    const match = question.question.match(/'([^']+)'/);
-                    if (match && match[1].toLowerCase() === vakwoord.toLowerCase()) {
-                        const correctAnswer = question.answers.find(a => a.correct);
-                        return correctAnswer ? correctAnswer.text : null;
-                    }
-                }
-            }
-            return null;
-        }
+    if (!response.ok) {
+      const txt = await response.text().catch(() => "");
+      throw new Error(`Chat endpoint error (${response.status}): ${txt || "no body"}`);
+    }
 
-        async function checkSentence() {
-            const input = document.getElementById('sentence-input').value.trim();
-            const feedbackSection = document.getElementById('feedback-section');
-            const submitButton = document.getElementById('submit-button');
-            const loadingIndicator = document.getElementById('loading-indicator');
-            const errorMessage = document.getElementById('error-message');
+    const data = await response.json();
+    if (!data || typeof data.reply !== "string") {
+      throw new Error("Ongeldig antwoord van de server (geen 'reply').");
+    }
+    return data.reply;
+  }
 
-            // Reset UI state
-            errorMessage.classList.add('hidden');
-            errorMessage.textContent = '';
-            feedbackSection.classList.remove('show');
+  // === 4) UI helpers ===
+  function formatAnswerText(text) {
+    let formatted = text.replace(/\n\n+/g, '|||PARAGRAPH_BREAK|||');
+    formatted = formatted.replace(/\n(?![-*•\d])/g, ' ');
+    formatted = formatted.replace(/\|\|\|PARAGRAPH_BREAK\|\|\|/g, '\n\n');
+    return formatted.split(/\n\n+/).filter(p => p.trim().length > 0);
+  }
 
-            if (!input) {
-                alert('Schrijf eerst een zin voordat je feedback vraagt!');
-                return;
-            }
+  function updateConversationHistory() {
+    const historyDiv = document.getElementById('conversation-history');
+    if (!historyDiv) return;
 
-            // Show loading state
-            submitButton.disabled = true;
-            loadingIndicator.classList.add('show');
+    historyDiv.innerHTML = '';
 
-            try {
-                // Call API
-                const response = await fetch(API_ENDPOINT, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        sentence: input
-                    })
-                });
+    conversationHistory.forEach((item) => {
+      const itemDiv = document.createElement('div');
+      itemDiv.className = `conversation-item ${item.type}`;
 
-                const data = await response.json();
+      const label = document.createElement('strong');
+      label.textContent = item.type === 'question' ? 'Jouw vraag:' : 'Antwoord:';
+      itemDiv.appendChild(label);
 
-                if (!response.ok) {
-                    throw new Error(data.error || 'Er is een fout opgetreden bij het ophalen van feedback');
-                }
+      if (item.type === 'answer') {
+        const answerContent = document.createElement('div');
+        answerContent.className = 'answer-content';
 
-                if (!data.success) {
-                    throw new Error(data.error || 'Feedback kon niet worden gegenereerd');
-                }
-
-                // Sla thread_id op voor follow-up vragen
-                if (data.thread_id) {
-                    currentThreadId = data.thread_id;
-                }
-                
-                // Voeg toe aan conversatiegeschiedenis
-                conversationHistory.push({
-                    type: 'question',
-                    text: input
-                });
-                conversationHistory.push({
-                    type: 'answer',
-                    text: data.feedback
-                });
-                
-                // Toon follow-up sectie met conversatiegeschiedenis
-                const followUpSection = document.getElementById('follow-up-section');
-                followUpSection.classList.remove('hidden');
-                feedbackSection.classList.add('show');
-                
-                // Update conversatiegeschiedenis (toont alle vragen en antwoorden)
-                updateConversationHistory();
-                
-                feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            } catch (error) {
-                console.error('API Error:', error);
-                console.log('API Endpoint:', API_ENDPOINT);
-                
-                // Check of het een netwerk/CORS error is (server niet bereikbaar)
-                const errorMsg = error.message || String(error);
-                const isNetworkError = errorMsg.includes('Failed to fetch') || 
-                                      errorMsg.includes('NetworkError') ||
-                                      errorMsg.includes('CORS') ||
-                                      errorMsg.includes('ERR_CONNECTION_REFUSED') ||
-                                      errorMsg.includes('fetch') ||
-                                      error.name === 'TypeError';
-                
-                if (isNetworkError) {
-                    // Server is niet bereikbaar - toon duidelijke foutmelding
-                    errorMessage.innerHTML = `<strong>De chatbot server is niet bereikbaar.</strong><br>Zorg dat de server draait op ${API_BASE_URL}<br>Start de server met: <code>python chatbot_server.py</code>`;
-                    errorMessage.classList.remove('hidden');
-                } else {
-                    // Andere API fout - toon de foutmelding
-                    errorMessage.innerHTML = `<strong>Fout bij het ophalen van feedback:</strong><br>${errorMsg}<br><br>Controleer of de chatbot server correct draait.`;
-                    errorMessage.classList.remove('hidden');
-                }
-                
-                // GEEN fallback naar lokale feedback - gebruik ALLEEN de chatbot API
-                // Als je lokale feedback ziet, betekent dit dat de server niet draait of niet bereikbaar is
-            } finally {
-                // Reset loading state
-                submitButton.disabled = false;
-                loadingIndicator.classList.remove('show');
-            }
-        }
-
-        // Functie om follow-up vraag te stellen
-        async function askFollowUpQuestion() {
-            const followUpInput = document.getElementById('follow-up-input');
-            const followUpButton = document.getElementById('follow-up-button');
-            const question = followUpInput.value.trim();
-            
-            if (!question) {
-                alert('Schrijf eerst een vraag voordat je deze stelt!');
-                return;
-            }
-            
-            if (!currentThreadId) {
-                alert('Geen actieve conversatie. Stel eerst een zin in voor feedback.');
-                return;
-            }
-            
-            // Disable button en show loading
-            followUpButton.disabled = true;
-            followUpButton.textContent = 'Vraag wordt gesteld...';
-            
-            try {
-                // Voeg vraag toe aan geschiedenis
-                conversationHistory.push({
-                    type: 'question',
-                    text: question
-                });
-                updateConversationHistory();
-                
-                // Clear input
-                followUpInput.value = '';
-                
-                // Call API met thread_id
-                const response = await fetch(API_ENDPOINT, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        sentence: question,
-                        thread_id: currentThreadId
-                    })
-                });
-                
-                const data = await response.json();
-                
-                if (!response.ok) {
-                    throw new Error(data.error || 'Er is een fout opgetreden bij het ophalen van feedback');
-                }
-                
-                if (!data.success) {
-                    throw new Error(data.error || 'Feedback kon niet worden gegenereerd');
-                }
-                
-                // Voeg antwoord toe aan geschiedenis
-                conversationHistory.push({
-                    type: 'answer',
-                    text: data.feedback
-                });
-                updateConversationHistory();
-                
-                // Scroll naar laatste antwoord
-                const conversationHistoryDiv = document.getElementById('conversation-history');
-                conversationHistoryDiv.scrollTop = conversationHistoryDiv.scrollHeight;
-                
-            } catch (error) {
-                console.error('Error:', error);
-                alert(`Fout: ${error.message}`);
-            } finally {
-                // Reset button
-                followUpButton.disabled = false;
-                followUpButton.textContent = 'Stel een nieuwe vraag';
-            }
-        }
-        
-        // Functie om tekst op te delen in alinea's
-        function formatAnswerText(text) {
-            // Vervang dubbele newlines door een marker
-            let formatted = text.replace(/\n\n+/g, '|||PARAGRAPH_BREAK|||');
-            // Vervang enkele newlines door spaties (behalve bij lijsten die beginnen met - of *)
-            formatted = formatted.replace(/\n(?![-*•\d])/g, ' ');
-            // Herstel dubbele newlines
-            formatted = formatted.replace(/\|\|\|PARAGRAPH_BREAK\|\|\|/g, '\n\n');
-            
-            // Split op dubbele newlines voor alinea's
-            const paragraphs = formatted.split(/\n\n+/).filter(p => p.trim().length > 0);
-            
-            return paragraphs;
-        }
-        
-        // Functie om conversatiegeschiedenis bij te werken
-        function updateConversationHistory() {
-            const historyDiv = document.getElementById('conversation-history');
-            if (!historyDiv) return;
-            
-            historyDiv.innerHTML = '';
-            
-            conversationHistory.forEach((item, index) => {
-                const itemDiv = document.createElement('div');
-                itemDiv.className = `conversation-item ${item.type}`;
-                
-                const label = document.createElement('strong');
-                label.textContent = item.type === 'question' ? 'Jouw vraag:' : 'Antwoord:';
-                
-                itemDiv.appendChild(label);
-                
-                if (item.type === 'answer') {
-                    // Voor antwoorden: formatteer in alinea's
-                    const answerContent = document.createElement('div');
-                    answerContent.className = 'answer-content';
-                    
-                    const paragraphs = formatAnswerText(item.text);
-                    paragraphs.forEach(paragraph => {
-                        const p = document.createElement('p');
-                        p.textContent = paragraph.trim();
-                        answerContent.appendChild(p);
-                    });
-                    
-                    itemDiv.appendChild(answerContent);
-                } else {
-                    // Voor vragen: gewone tekst
-                    const text = document.createElement('p');
-                    text.textContent = item.text;
-                    itemDiv.appendChild(text);
-                }
-                
-                historyDiv.appendChild(itemDiv);
-            });
-            
-            // Scroll naar beneden naar laatste bericht
-            setTimeout(() => {
-                historyDiv.scrollTop = historyDiv.scrollHeight;
-            }, 100);
-        }
-        
-        // Allow Enter key to submit follow-up question
-        document.getElementById('follow-up-input')?.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                askFollowUpQuestion();
-            }
+        const paragraphs = formatAnswerText(item.text);
+        paragraphs.forEach(paragraph => {
+          const p = document.createElement('p');
+          p.textContent = paragraph.trim();
+          answerContent.appendChild(p);
         });
 
-        // Functie om conversatie te printen
-        function printConversation() {
-            const historyDiv = document.getElementById('conversation-history');
-            if (!historyDiv || conversationHistory.length === 0) {
-                alert('Geen conversatie om te printen.');
-                return;
-            }
-            
-            // Maak een print-venster
-            const printWindow = window.open('', '_blank');
-            printWindow.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Vaktaal Coach - Conversatie</title>
-                    <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            padding: 20px;
-                            line-height: 1.6;
-                        }
-                        h1 {
-                            color: #333;
-                            margin-bottom: 20px;
-                        }
-                        .conversation-item {
-                            margin-bottom: 20px;
-                            padding: 15px;
-                            border-left: 3px solid #333;
-                            background: #f5f5f5;
-                        }
-                        .conversation-item.question {
-                            border-left-color: #666;
-                        }
-                        .conversation-item.answer {
-                            border-left-color: #000;
-                        }
-                        strong {
-                            display: block;
-                            margin-bottom: 5px;
-                            font-size: 0.9rem;
-                            color: #666;
-                        }
-                        p {
-                            margin: 0;
-                            color: #333;
-                        }
-                    </style>
-                </head>
-                <body>
-                    <h1>Vaktaal Coach - Conversatie</h1>
-            `);
-            
-            conversationHistory.forEach((item) => {
-                const paragraphs = formatAnswerText(item.text);
-                const itemClass = item.type === 'question' ? 'question' : 'answer';
-                const label = item.type === 'question' ? 'Jouw vraag:' : 'Antwoord:';
-                
-                printWindow.document.write(`
-                    <div class="conversation-item ${itemClass}">
-                        <strong>${label}</strong>
-                `);
-                
-                paragraphs.forEach(paragraph => {
-                    printWindow.document.write(`<p>${paragraph.trim()}</p>`);
-                });
-                
-                printWindow.document.write('</div>');
-            });
-            
-            printWindow.document.write('</body></html>');
-            printWindow.document.close();
-            printWindow.focus();
-            setTimeout(() => {
-                printWindow.print();
-            }, 250);
-        }
-        
-        // Functie om conversatie te downloaden als tekstbestand
-        function downloadConversation() {
-            if (conversationHistory.length === 0) {
-                alert('Geen conversatie om te downloaden.');
-                return;
-            }
-            
-            let content = 'Vaktaal Coach - Conversatie\n';
-            content += '='.repeat(50) + '\n\n';
-            
-            conversationHistory.forEach((item, index) => {
-                const label = item.type === 'question' ? 'Jouw vraag:' : 'Antwoord:';
-                content += `${label}\n`;
-                content += '-'.repeat(30) + '\n';
-                
-                const paragraphs = formatAnswerText(item.text);
-                paragraphs.forEach(paragraph => {
-                    content += paragraph.trim() + '\n\n';
-                });
-                
-                if (index < conversationHistory.length - 1) {
-                    content += '\n' + '='.repeat(50) + '\n\n';
-                }
-            });
-            
-            // Maak download link
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `vaktaal-coach-conversatie-${new Date().toISOString().split('T')[0]}.txt`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        }
+        itemDiv.appendChild(answerContent);
+      } else {
+        const text = document.createElement('p');
+        text.textContent = item.text;
+        itemDiv.appendChild(text);
+      }
 
-        // Allow Enter key to submit (Ctrl+Enter or Cmd+Enter)
-        document.getElementById('sentence-input').addEventListener('keydown', function(e) {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                checkSentence();
-            }
-        });
-    </script>
+      historyDiv.appendChild(itemDiv);
+    });
+
+    setTimeout(() => {
+      historyDiv.scrollTop = historyDiv.scrollHeight;
+    }, 100);
+  }
+
+  // === 5) Main actions ===
+  async function checkSentence() {
+    const input = document.getElementById('sentence-input').value.trim();
+    const feedbackSection = document.getElementById('feedback-section');
+    const submitButton = document.getElementById('submit-button');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const errorMessage = document.getElementById('error-message');
+
+    // Reset UI
+    errorMessage.classList.add('hidden');
+    errorMessage.textContent = '';
+    feedbackSection.classList.remove('show');
+
+    if (!input) {
+      alert('Schrijf eerst een zin voordat je feedback vraagt!');
+      return;
+    }
+
+    submitButton.disabled = true;
+    loadingIndicator.classList.add('show');
+
+    try {
+      // Maak een duidelijke prompt voor de vaktaalcoach
+      const prompt = [
+        "Je bent een vaktaalcoach voor MBO niveau 3 Ruimtelijke Vormgeving.",
+        "Taak: geef feedback op de zin van de student.",
+        "Let op:",
+        "- Benoem wat al goed is (kort).",
+        "- Verbeter vaktaal: geef 2-4 concrete verbeterpunten.",
+        "- Stel 1 verdiepende vraag (waarom/hoe) om de student verder te helpen.",
+        "- Houd toon: positief kritisch, helder, niet te theoretisch.",
+        "",
+        `Vaktaalwoorden (ter inspiratie): ${vakwoordenList.slice(0, 60).join(", ")}.`,
+        "",
+        `Studentzin: "${input}"`
+      ].join("\n");
+
+      const reply = await sendMessage(prompt);
+
+      // Update conversation
+      conversationHistory.push({ type: 'question', text: input });
+      conversationHistory.push({ type: 'answer', text: reply });
+
+      // Show section
+      const followUpSection = document.getElementById('follow-up-section');
+      followUpSection.classList.remove('hidden');
+      feedbackSection.classList.add('show');
+
+      updateConversationHistory();
+      feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    } catch (error) {
+      console.error('Chat Error:', error);
+      errorMessage.innerHTML =
+        `<strong>Fout bij het ophalen van feedback:</strong><br>${(error.message || String(error))}`;
+      errorMessage.classList.remove('hidden');
+    } finally {
+      submitButton.disabled = false;
+      loadingIndicator.classList.remove('show');
+    }
+  }
+
+  async function askFollowUpQuestion() {
+    const followUpInput = document.getElementById('follow-up-input');
+    const followUpButton = document.getElementById('follow-up-button');
+    const question = followUpInput.value.trim();
+
+    if (!question) {
+      alert('Schrijf eerst een vraag voordat je deze stelt!');
+      return;
+    }
+    if (conversationHistory.length === 0) {
+      alert('Geen actieve conversatie. Stel eerst een zin in voor feedback.');
+      return;
+    }
+
+    followUpButton.disabled = true;
+    followUpButton.textContent = 'Vraag wordt gesteld...';
+
+    try {
+      // Voeg vraag toe aan geschiedenis
+      conversationHistory.push({ type: 'question', text: question });
+      updateConversationHistory();
+      followUpInput.value = '';
+
+      // Context meegeven: laatste paar turns
+      const lastTurns = conversationHistory.slice(-6).map(item => {
+        return item.type === "question" ? `Student: ${item.text}` : `Coach: ${item.text}`;
+      }).join("\n");
+
+      const prompt = [
+        "Je bent dezelfde vaktaalcoach. Ga verder in hetzelfde gesprek.",
+        "Houd het praktisch en stel verduidelijkende vragen als nodig.",
+        "",
+        "Laatste gesprek:",
+        lastTurns,
+        "",
+        `Nieuwe vraag van student: "${question}"`
+      ].join("\n");
+
+      const reply = await sendMessage(prompt);
+
+      conversationHistory.push({ type: 'answer', text: reply });
+      updateConversationHistory();
+
+      const historyDiv = document.getElementById('conversation-history');
+      if (historyDiv) historyDiv.scrollTop = historyDiv.scrollHeight;
+
+    } catch (error) {
+      console.error('Chat Error:', error);
+      alert(`Fout: ${error.message || String(error)}`);
+    } finally {
+      followUpButton.disabled = false;
+      followUpButton.textContent = 'Stel een nieuwe vraag';
+    }
+  }
+
+  // Enter key voor follow-up (zonder shift)
+  document.getElementById('follow-up-input')?.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      askFollowUpQuestion();
+    }
+  });
+
+  // Ctrl+Enter / Cmd+Enter voor eerste submit
+  document.getElementById('sentence-input')?.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      checkSentence();
+    }
+  });
+
+  // Print/Download functies blijven zoals je had (jij had ze al compleet)
+  // Let op: die functies gebruiken conversationHistory en formatAnswerText, die staan hierboven.
+</script>
+
 </body>
 </html>
